@@ -1,5 +1,7 @@
 # 🍕 EasyAdmins web: compresión y caché para que el arranque en móvil sea ligero.
-# main.dart.js (~13 MB) y canvaskit.wasm (~7 MB) bajan a ~2,5 MB y ~3 MB comprimidos.
+# tool/optimize_web_build.dart deja junto a cada archivo grande una versión
+# .br (Brotli 11) y .gz (gzip 9). Aquí se sirve la mejor que acepte el
+# navegador; si no hay precomprimida, Apache comprime al vuelo con DEFLATE.
 
 <IfModule mod_mime.c>
   AddType application/wasm .wasm
@@ -7,6 +9,40 @@
   AddType application/json .json
   AddType font/ttf .ttf
   AddType font/otf .otf
+  # Que Apache no ponga por su cuenta tipo ni codificación a los .br/.gz
+  RemoveType .br .gz
+  RemoveEncoding .br .gz
+</IfModule>
+
+# ⚡ Versiones precomprimidas (solo con mod_headers: sin él no se podría
+# avisar al navegador de la codificación y recibiría binario).
+<IfModule mod_rewrite.c>
+<IfModule mod_headers.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTP:Accept-Encoding} \bbr\b
+  RewriteCond %{REQUEST_FILENAME}.br -f
+  RewriteRule ^(.+\.(js|mjs|json|wasm|ttf|otf))$ $1.br [L]
+
+  RewriteCond %{HTTP:Accept-Encoding} \bgzip\b
+  RewriteCond %{REQUEST_FILENAME}.gz -f
+  RewriteRule ^(.+\.(js|mjs|json|wasm|ttf|otf))$ $1.gz [L]
+
+  RewriteRule \.(js|mjs)\.(br|gz)$ - [T=application/javascript,E=no-gzip:1,E=no-brotli:1]
+  RewriteRule \.json\.(br|gz)$ - [T=application/json,E=no-gzip:1,E=no-brotli:1]
+  RewriteRule \.wasm\.(br|gz)$ - [T=application/wasm,E=no-gzip:1,E=no-brotli:1]
+  RewriteRule \.ttf\.(br|gz)$ - [T=font/ttf,E=no-gzip:1,E=no-brotli:1]
+  RewriteRule \.otf\.(br|gz)$ - [T=font/otf,E=no-gzip:1,E=no-brotli:1]
+
+  <FilesMatch "\.br$">
+    Header set Content-Encoding br
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+  <FilesMatch "\.gz$">
+    Header set Content-Encoding gzip
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+</IfModule>
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -16,7 +52,7 @@
 <IfModule mod_headers.c>
   # Los puntos de entrada se revalidan siempre (304 si no cambian) para que
   # cada despliegue llegue al momento sin mezclar versiones.
-  <FilesMatch "^(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|main\.dart\.js|version\.json|manifest\.json)$">
+  <FilesMatch "^(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|main\.dart\.js|main\.dart\.js_[0-9]+\.part\.js|version\.json|manifest\.json)(\.br|\.gz)?$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
