@@ -44,8 +44,47 @@
 
   <title>EasyAdmins | Pizzacorn</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Conexiones anticipadas a los servicios que se usan nada más arrancar -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #F5F5F7; }
+    #app-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; background: #F5F5F7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #8A8A93; font-size: 14px;
+      transition: opacity .25s ease;
+    }
+    #app-loader.hidden { opacity: 0; pointer-events: none; }
+    #app-loader .spinner {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid rgba(103, 58, 183, .18); border-top-color: #673AB7;
+      animation: app-loader-spin .8s linear infinite;
+    }
+    @keyframes app-loader-spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
+  <div id="app-loader">
+    <div class="spinner"></div>
+    <div id="app-loader-text">Cargando…</div>
+  </div>
+  <script>
+    // Quita el loader en cuanto Flutter pinta su primer frame
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('app-loader');
+      if (!loader) return;
+      loader.classList.add('hidden');
+      setTimeout(function () { loader.remove(); }, 300);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
