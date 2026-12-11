@@ -20,13 +20,16 @@
 <IfModule mod_headers.c>
   RewriteEngine On
 
+  # Se reescribe a la ruta URL completa (%{REQUEST_URI}), no a una relativa:
+  # en este hosting una sustitución relativa acaba en una ruta física del
+  # disco y da 404. Así funciona igual en la raíz y en subcarpetas (/admin/).
   RewriteCond %{HTTP:Accept-Encoding} \bbr\b
   RewriteCond %{REQUEST_FILENAME}.br -f
-  RewriteRule ^(.+\.(js|mjs|json|wasm|ttf|otf))$ $1.br [L]
+  RewriteRule \.(js|mjs|json|wasm|ttf|otf)$ %{REQUEST_URI}.br [L]
 
   RewriteCond %{HTTP:Accept-Encoding} \bgzip\b
   RewriteCond %{REQUEST_FILENAME}.gz -f
-  RewriteRule ^(.+\.(js|mjs|json|wasm|ttf|otf))$ $1.gz [L]
+  RewriteRule \.(js|mjs|json|wasm|ttf|otf)$ %{REQUEST_URI}.gz [L]
 
   RewriteRule \.(js|mjs)\.(br|gz)$ - [T=application/javascript,E=no-gzip:1,E=no-brotli:1]
   RewriteRule \.json\.(br|gz)$ - [T=application/json,E=no-gzip:1,E=no-brotli:1]
