@@ -1,6 +1,44 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B
+$__dart_deferred_initializers__.current=function(a,b,c,$){var A,B,C={
+cgy(d){return"#"+B.b.d5(B.d.fj(d.G()&16777215,16),6,"0").toUpperCase()},
+cwK(d,e,f){var x=null
+A.lu(x,x,!0,x,new C.c8J(e,f),d,x,!0,y.b)},
+c8J:function c8J(d,e){this.a=d
+this.b=e},
+c8H:function c8H(d,e,f){this.a=d
+this.b=e
+this.c=f},
+c8G:function c8G(d,e,f){this.a=d
+this.b=e
+this.c=f},
+c8I:function c8I(d){this.a=d}},E,D
 A=c[0]
-B=c[43]
-var z=a.updateTypes([]);(function constants(){B.EJ=new A.a(61843,"MaterialIcons",null,!1)})()};
-(a=>{a["kCFikR7Wy6ZcJnICrZCSS2pRFnM="]=a.current})($__dart_deferred_initializers__);
+B=c[2]
+C=a.updateHolder(c[20],C)
+E=c[37]
+D=c[28]
+var z=a.updateTypes([])
+C.c8J.prototype={
+$1(d){var x=null,w=$.fF
+return A.uq(A.a6(A.c([A.V("Elige un color",x,0,18,B.Z,1.3,!1,5,B.f),A.j(x,20,20),A.j(A.aoc(x,B.R,E.c3x,new C.c8H(this.a,this.b,d),15,x,x,!0),x,320),A.j(x,20,20),new A.d1(B.bm,x,x,A.da(!1,!1,x,"Cancelar",new C.c8I(d),x,!1,"",x),x)],y.e),B.w,x,B.h,B.Q,0,B.n),B.bP,0.9,380,new A.F(w,w,w,w))},
+$S:123}
+C.c8H.prototype={
+$2(d,e){var x=null,w=this.a[e],v=$.d5,u=A.a8(v)
+v=A.a8(v)
+return A.cx(!1,u,!0,A.Z(x,x,B.k,x,x,new A.aa(w,x,A.aU($.aO,B.m,1),v,x,x,x,B.q),x,x,x,x,x,x,x,x),x,!0,x,x,x,x,x,x,x,x,x,x,x,new C.c8G(this.b,w,this.c),x,x,x,x,x,x,x)},
+$S:196}
+C.c8G.prototype={
+$0(){this.a.$1(C.cgy(this.b))
+A.cC(this.c,!1).en()},
+$S:0}
+C.c8I.prototype={
+$0(){return A.cC(this.a,!1).en()},
+$S:0};(function inheritance(){var x=a.inherit,w=a.inheritMany
+x(C.c8J,A.j8)
+x(C.c8H,A.md)
+w(A.lC,[C.c8G,C.c8I])})()
+var y={e:A.a2("C<h>"),b:A.a2("@")};(function constants(){var x=a.makeConstList
+E.pQ=new A.a(62031,"MaterialIcons",null,!1)
+E.brs=x([B.h8,B.jf,B.kV,D.rn,D.rm,D.ri,D.rg,D.rl,D.rj,D.rh,D.rk,D.ro,B.F,B.jg,B.B],A.a2("C<D>"))
+E.c3x=new A.xF(5,10,10,1,null)})()};
+(a=>{a["afFtoxTfrgV4lDp08IINFiMq0mw="]=a.current})($__dart_deferred_initializers__);
