@@ -303,7 +303,7 @@ ayd(d,e,f,g){return this.aye(d,e,f,g,!1)},
 buJ(d,e,f){var x=null,w=e?2:1,v=A.c([A.cZ(f.CW,"","Ej: Reservas",x,!1,x,"Nombre del men\xfa",1,new C.bkI(f,d),x,x)],y.p)
 if(e)v.push(A.cZ(f.cy,"","Ej: reservas",x,!0,x,"Colecci\xf3n de Firestore",1,new C.bkJ(f,d),x,x))
 return new A.fw(v,240,w,16,x)},
-btN(d,e){var x,w,v,u,t=null,s="Ej: name",r=new A.j4(2,!0,!0),q=e.f
+btN(d,e){var x,w,v,u,t=null,s="Ej: name",r=new A.j5(2,!0,!0),q=e.f
 if(q==="url")return new C.uY("P\xe1gina web","Se abre dentro del panel. Si la web no permite incrustarse, se ofrece abrirla en otra pesta\xf1a.",A.c([A.cZ(e.cx,"","https://miweb.com/panel",t,!0,B.jA,"Direcci\xf3n",1,t,t,t)],y.p),t)
 if(q==="group")return new C.uY("Men\xfas dentro de este desplegable","Si un men\xfa ya estaba en otro desplegable, se mueve a este.",A.c([new C.aru(e,d,this.btw(),t)],y.p),t)
 if(q==="title")return new C.uY("T\xedtulo","Solo separa y ordena el men\xfa. No abre ninguna pantalla.",B.iU,t)
@@ -1722,7 +1722,7 @@ w(t,"gaM4","aM5",0)
 w(t,"gaMg","aMh",0)})();(function inheritance(){var x=a.inherit,w=a.inheritMany
 x(C.Eh,A.wo)
 x(C.arp,A.uk)
-w(A.j8,[C.bkP,C.bkK,C.bkI,C.bkJ,C.bkF,C.bkG,C.bkH,C.blc,C.bl9,C.bla,C.blh,C.bm5,C.bm6,C.bm7,C.bm8,C.bm9,C.bma,C.bm3,C.bmc])
+w(A.j9,[C.bkP,C.bkK,C.bkI,C.bkJ,C.bkF,C.bkG,C.bkH,C.blc,C.bl9,C.bla,C.blh,C.bm5,C.bm6,C.bm7,C.bm8,C.bm9,C.bma,C.bm3,C.bmc])
 w(A.lC,[C.bkO,C.bkM,C.bkN,C.bkL,C.bkC,C.bl8,C.bl7,C.bl6,C.bli,C.bmb,C.bm4,C.bmC])
 w(A.md,[C.bkE,C.bkD,C.blb])
 w(A.G,[C.Ei,C.nI])
@@ -1730,7 +1730,7 @@ x(C.Eg,A.e3)
 w(A.an,[C.ars,C.uY,C.aru,C.arA,C.arH])})()
 A.mG(b.typeUniverse,JSON.parse('{"Eh":{"L":[],"h":[]},"arp":{"a5":["Eh"]},"Eg":{"e3":["Ei"],"ca":["Ei"],"dG":["Ei"],"ca.0":"Ei"},"ars":{"an":[],"h":[]},"uY":{"an":[],"h":[]},"aru":{"an":[],"h":[]},"arA":{"an":[],"h":[]},"arH":{"an":[],"h":[]}}'))
 var y=(function rtii(){var x=A.a2
-return{C:x("kk"),r:x("im<e>"),P:x("uI"),c:x("io"),I:x("C<im<e>>"),s:x("C<pr>"),y:x("C<fn>"),J:x("C<n6>"),W:x("C<iY>"),u:x("C<nI>"),S:x("C<e>"),B:x("C<at>"),p:x("C<h>"),w:x("ji"),j:x("pr"),U:x("Eg"),x:x("Ei"),f:x("n6"),n:x("iY"),h:x("ms"),N:x("e"),H:x("~")}})();(function constants(){var x=a.makeConstList
+return{C:x("kk"),r:x("im<e>"),P:x("uI"),c:x("io"),I:x("C<im<e>>"),s:x("C<pr>"),y:x("C<fn>"),J:x("C<n6>"),W:x("C<iY>"),u:x("C<nI>"),S:x("C<e>"),B:x("C<at>"),p:x("C<h>"),w:x("jj"),j:x("pr"),U:x("Eg"),x:x("Ei"),f:x("n6"),n:x("iY"),h:x("ms"),N:x("e"),H:x("~")}})();(function constants(){var x=a.makeConstList
 D.apX=new A.a(62118,"MaterialIcons",null,!1)
 D.EL=new A.a(62493,"MaterialIcons",null,!1)
 D.aq1=new A.a(62594,"MaterialIcons",null,!1)
@@ -1741,4 +1741,4 @@ D.aqf=new A.a(63378,"MaterialIcons",null,!0)
 D.ato=new A.a(983613,"MaterialIcons",null,!1)
 D.FX=x(["calendar","users","shopping_cart","box","chart_histogram","clock","label","document","home","settings"],y.S)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"ddt","cja",()=>B.aB.$2$1(C.d0r(),y.U,y.x))})()};
-(a=>{a["JvFJm9t6iuSj4SGdsSvuj5v54iw="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["32Hb0CcbZDRWptpJTzQ0K2v6Yog="]=a.current})($__dart_deferred_initializers__);
