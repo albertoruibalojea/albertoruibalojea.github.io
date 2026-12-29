@@ -23,7 +23,7 @@
   <meta name="author" content="Pizzacorn">
   <meta name="description" content="Panel de administración dinámico y multiempresa desarrollado por Pizzacorn.">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#673AB7">
+  <meta name="theme-color" content="#F4F4F1">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="EasyAdmins | Pizzacorn">
@@ -53,39 +53,255 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <style>
-    html, body { margin: 0; height: 100%; background: #F5F5F7; }
+    :root {
+      --al-bg: #F4F4F1; --al-card: #FFFFFF; --al-line: #E4E4DF; --al-soft: #ECECE7;
+      --al-text: #151515; --al-sub: #5B616B; --al-accent: #151515;
+    }
+    :root.al-dark {
+      --al-bg: #1A1D21; --al-card: #111315; --al-line: #2B3038; --al-soft: #23272E;
+      --al-text: #F3F4F6; --al-sub: #9CA3AF; --al-accent: #F3F4F6;
+    }
+    html, body { margin: 0; height: 100%; background: var(--al-bg); }
     #app-loader {
-      position: fixed; inset: 0; z-index: 9999;
+      position: fixed; inset: 0; z-index: 9999; box-sizing: border-box; padding: 24px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 18px; background: #F5F5F7;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #8A8A93; font-size: 14px;
+      background: var(--al-bg); color: var(--al-text); text-align: center;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       transition: opacity .25s ease;
     }
     #app-loader.hidden { opacity: 0; pointer-events: none; }
-    #app-loader .spinner {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 3px solid rgba(103, 58, 183, .18); border-top-color: #673AB7;
-      animation: app-loader-spin .8s linear infinite;
+    #app-loader.gone { display: none; }
+
+    /* Un panel en miniatura que se monta solo mientras carga el de verdad.
+       Solo anima transform y opacity: sigue fluido aunque el móvil esté
+       ocupado procesando el código. */
+    .al-scene { position: relative; width: 232px; height: 156px; margin-bottom: 34px; }
+    .al-panel {
+      position: absolute; inset: 0; display: flex; overflow: hidden;
+      background: var(--al-card); border: 1px solid var(--al-line); border-radius: 16px;
+      box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .35);
     }
-    @keyframes app-loader-spin { to { transform: rotate(360deg); } }
+    .al-side { position: relative; width: 50px; border-right: 1px solid var(--al-line); }
+    .al-side i, .al-pill { position: absolute; left: 12px; width: 26px; height: 18px; border-radius: 6px; }
+    .al-side i::after {
+      content: ""; position: absolute; left: 6px; right: 6px; top: 7px; height: 4px;
+      border-radius: 2px; background: var(--al-line);
+    }
+    .al-side i:nth-of-type(1) { top: 24px; } .al-side i:nth-of-type(2) { top: 52px; }
+    .al-side i:nth-of-type(3) { top: 80px; } .al-side i:nth-of-type(4) { top: 108px; }
+    .al-pill { top: 24px; background: var(--al-accent); animation: al-pill 4.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .al-main { flex: 1; padding: 18px 16px; }
+    .al-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .al-head b { width: 62px; height: 8px; border-radius: 4px; background: var(--al-text); opacity: .85; }
+    .al-head u { width: 30px; height: 14px; border-radius: 5px; background: var(--al-accent); }
+    .al-row { display: flex; align-items: center; gap: 9px; height: 20px; margin-bottom: 9px; opacity: 0; animation: al-row 2.4s ease-out infinite; }
+    .al-row:nth-of-type(3) { animation-delay: .14s; } .al-row:nth-of-type(4) { animation-delay: .28s; }
+    .al-row s { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--al-soft); }
+    .al-row em { flex: 1; height: 7px; border-radius: 4px; background: var(--al-soft); }
+    .al-row:nth-of-type(3) em { margin-right: 22px; }
+    .al-row q { flex: none; width: 24px; height: 11px; border-radius: 6px; background: var(--al-accent); opacity: .22; quotes: none; }
+    .al-badge {
+      position: absolute; right: -16px; bottom: -18px; width: 52px; height: 52px; box-sizing: border-box;
+      display: none; align-items: center; justify-content: center; overflow: hidden;
+      border-radius: 15px; border: 3px solid var(--al-bg); background: var(--al-accent);
+      color: #FFF; font-size: 21px; font-weight: 700; animation: al-float 2.4s ease-in-out infinite;
+    }
+    .al-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .al-branded .al-badge, .failed .al-badge { display: flex; }
+
+    #al-title { min-height: 26px; font-size: 19px; line-height: 1.35; font-weight: 700; letter-spacing: -.2px; }
+    #al-title:empty { display: none; }
+    #al-step { margin-top: 4px; max-width: 290px; min-height: 21px; color: var(--al-sub); font-size: 14px; line-height: 1.5; }
+    #al-step.al-in { animation: al-in .35s ease-out; }
+    #al-retry {
+      display: none; height: 44px; margin-top: 20px; padding: 0 22px; border: 0; border-radius: 10px;
+      background: var(--al-text); color: var(--al-bg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .slow #al-retry, .failed #al-retry { display: block; }
+
+    /* Sin red el panel se queda quieto y apagado. */
+    .failed .al-pill, .failed .al-row, .failed .al-badge { animation: none; }
+    .failed .al-panel { filter: grayscale(1); opacity: .6; }
+    .failed .al-row { opacity: 1; }
+    .failed .al-badge { background: var(--al-text); color: var(--al-bg); }
+    #al-mark { display: contents; }
+    .failed #al-mark { display: none; }
+    #al-off { display: none; width: 24px; height: 24px; }
+    .failed #al-off { display: block; }
+
+    @keyframes al-pill {
+      0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(28px); }
+      50%, 70% { transform: translateY(56px); } 75%, 95% { transform: translateY(84px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes al-row {
+      0% { opacity: 0; transform: translateX(14px); } 18%, 78% { opacity: 1; transform: none; }
+      94%, 100% { opacity: 0; transform: translateX(-8px); }
+    }
+    @keyframes al-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+    @keyframes al-in { from { opacity: 0; transform: translateY(6px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .al-pill, .al-row, .al-badge, #al-step.al-in { animation: none; }
+      .al-row { opacity: 1; }
+    }
   </style>
   <!-- optimize_web_build: preload -->
   <link rel="preload" href="main.dart.js" as="script">
 </head>
 <body>
-  <div id="app-loader">
-    <div class="spinner"></div>
-    <div id="app-loader-text">Cargando…</div>
+  <div id="app-loader" role="status" aria-live="polite">
+    <div class="al-scene" aria-hidden="true">
+      <div class="al-panel">
+        <div class="al-side"><span class="al-pill"></span><i></i><i></i><i></i><i></i></div>
+        <div class="al-main">
+          <div class="al-head"><b></b><u></u></div>
+          <div class="al-row"><s></s><em></em><q></q></div>
+          <div class="al-row"><s></s><em></em><q></q></div>
+          <div class="al-row"><s></s><em></em><q></q></div>
+        </div>
+      </div>
+      <div class="al-badge">
+        <span id="al-mark"></span>
+        <svg id="al-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M8.5 16.1a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 5-2.7M19 12.6a10 10 0 0 0-3-2M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/></svg>
+      </div>
+    </div>
+    <div id="al-title"></div>
+    <div id="al-step">Abriendo el panel…</div>
+    <button id="al-retry" type="button">Reintentar</button>
   </div>
   <script>
-    // Quita el loader en cuanto Flutter pinta su primer frame
-    window.addEventListener('flutter-first-frame', function () {
+    // Pantalla de carga. Se queda hasta que el panel tiene algo que enseñar:
+    // Flutter la controla con window.easyLoader (startup_loader_web.dart).
+    window.easyLoader = (function () {
+      var KEY = 'easyadmins_brand';
+      var root = document.documentElement;
       var loader = document.getElementById('app-loader');
-      if (!loader) return;
-      loader.classList.add('hidden');
-      setTimeout(function () { loader.remove(); }, 300);
-    });
+      var title = document.getElementById('al-title');
+      var step = document.getElementById('al-step');
+      var button = document.getElementById('al-retry');
+      var brand = {};
+      var retry = null;
+      var slowTimer = 0;
+      var goneTimer = 0;
+
+      try { brand = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { brand = {}; }
+
+      function paintBrand() {
+        if (!brand.name) return;
+        root.classList.toggle('al-dark', !!brand.dark);
+        if (/^#[0-9a-f]{6}$/i.test(brand.accent || '')) root.style.setProperty('--al-accent', brand.accent);
+        document.querySelector('meta[name="theme-color"]').content = brand.dark ? '#1A1D21' : '#F4F4F1';
+        loader.classList.add('al-branded');
+        title.textContent = brand.name;
+        var mark = document.getElementById('al-mark');
+        mark.textContent = '';
+        if (/^data:image\//.test(brand.logoData || '')) {
+          var image = document.createElement('img');
+          image.alt = '';
+          image.src = brand.logoData;
+          mark.appendChild(image);
+        } else {
+          mark.textContent = brand.name.charAt(0).toUpperCase();
+        }
+      }
+
+      function setStep(text) {
+        if (step.textContent === text) return;
+        step.textContent = text;
+        step.classList.remove('al-in');
+        void step.offsetWidth;
+        step.classList.add('al-in');
+      }
+
+      // Con mala cobertura un archivo puede no llegar nunca: se avisa y se
+      // puede reintentar en vez de esperar para siempre.
+      function watchSlow() {
+        clearTimeout(slowTimer);
+        slowTimer = setTimeout(function () {
+          loader.classList.add('slow');
+          setStep('La conexión va lenta, seguimos cargando…');
+        }, 25000);
+      }
+
+      function show(text) {
+        clearTimeout(goneTimer);
+        retry = null;
+        loader.classList.remove('hidden', 'gone', 'failed', 'slow');
+        title.textContent = brand.name || '';
+        setStep(text);
+        watchSlow();
+      }
+
+      function fail(heading, text, onRetry) {
+        clearTimeout(goneTimer);
+        clearTimeout(slowTimer);
+        retry = onRetry || null;
+        loader.classList.remove('hidden', 'gone', 'slow');
+        loader.classList.add('failed');
+        title.textContent = heading;
+        setStep(text);
+      }
+
+      function done() {
+        clearTimeout(slowTimer);
+        loader.classList.add('hidden');
+        clearTimeout(goneTimer);
+        goneTimer = setTimeout(function () { loader.classList.add('gone'); }, 300);
+      }
+
+      function store() {
+        try { localStorage.setItem(KEY, JSON.stringify(brand)); } catch (e) { /* Sin espacio o en privado */ }
+      }
+
+      // Guarda la marca en este navegador para enseñarla nada más abrir la
+      // próxima vez. El logo va reducido, así no hay que descargarlo.
+      function saveBrand(name, logoUrl, accent, dark, usersCollection) {
+        var sameLogo = brand.logoUrl === logoUrl && brand.logoData;
+        brand = {
+          name: name, logoUrl: logoUrl, accent: accent, dark: dark,
+          users: usersCollection, logoData: sameLogo ? brand.logoData : ''
+        };
+        store();
+        if (sameLogo || !logoUrl) return;
+        var image = new Image();
+        image.crossOrigin = 'anonymous';
+        image.onload = function () {
+          if (brand.logoUrl !== logoUrl) return;
+          try {
+            var canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 104;
+            var scale = Math.max(104 / image.naturalWidth, 104 / image.naturalHeight);
+            var width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+            canvas.getContext('2d').drawImage(image, (104 - width) / 2, (104 - height) / 2, width, height);
+            brand.logoData = canvas.toDataURL('image/png');
+            store();
+          } catch (e) { /* Sin permiso para leer la imagen: se queda la inicial */ }
+        };
+        image.src = logoUrl;
+      }
+
+      button.addEventListener('click', function () {
+        if (!retry) return location.reload();
+        var action = retry;
+        show('Volviendo a conectar…');
+        action();
+      });
+      window.addEventListener('error', function (event) {
+        if (event.target && event.target.tagName === 'SCRIPT' && /flutter_bootstrap|main\.dart/.test(event.target.src)) {
+          fail('No hay conexión', 'No hemos podido descargar el panel. Comprueba la red y vuelve a intentarlo.');
+        }
+      }, true);
+
+      paintBrand();
+      watchSlow();
+      return {
+        show: show, fail: fail, done: done, saveBrand: saveBrand,
+        usersCollection: function () { return brand.users || ''; }
+      };
+    })();
+
+    // Módulos de Firebase que el panel no usa: así no se descargan.
+    window.flutterfire_ignore_scripts = ['analytics', 'messaging', 'app_check'];
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
